@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | تتبع الطلب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/track-order.css" />
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="page-banner">
+    <div class="container">
+      <h1 class="page-banner-title">تتبع الطلب</h1>
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>›</span>
+        <span>تتبع الطلب</span>
+      </nav>
+    </div>
+  </div>
+
+  <section class="track-section">
+    <div class="container">
+      <div class="track-layout">
+
+        <!-- نموذج البحث -->
+        <div class="track-form-card">
+          <div class="track-form-icon">🔍</div>
+          <h2 class="track-form-title">أدخلي رقم طلبك</h2>
+          <p class="track-form-sub">ستجدين رقم الطلب في رسالة التأكيد المرسلة لبريدك الإلكتروني</p>
+          <div class="track-input-row">
+            <input
+              class="track-input"
+              id="orderInput"
+              type="text"
+              placeholder="مثال: ORD-001"
+            />
+            <button class="track-btn" id="trackBtn" onclick="searchOrder()">تتبع</button>
+          </div>
+          <div class="track-hint">
+            <span class="hint-label">أرقام للتجربة:</span>
+            <button class="hint-chip" onclick="tryOrder('ORD-001')">ORD-001</button>
+            <button class="hint-chip" onclick="tryOrder('ORD-002')">ORD-002</button>
+            <button class="hint-chip" onclick="tryOrder('ORD-003')">ORD-003</button>
+          </div>
+        </div>
+
+        <!-- نتيجة التتبع -->
+        <div id="trackResult"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/track-order.js"></script>
+</body>
+</html>

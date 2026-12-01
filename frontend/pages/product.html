@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | تفاصيل المنتج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/product.css" />
+</head>
+<body>
+
+  <!-- Navbar injected by JS -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- شريط التنقل (Breadcrumb) -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>›</span>
+        <a href="store.html">المتجر</a>
+        <span>›</span>
+        <span id="breadcrumbProduct">المنتج</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- قسم تفاصيل المنتج -->
+  <section class="product-detail-section">
+    <div class="container">
+      <div id="productContent">
+        <div class="loading-spinner">جاري التحميل...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم منتجات مشابهة -->
+  <section class="related-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">منتجات مشابهة</h2>
+        <div class="title-ornament">❖</div>
+      </div>
+      <div class="products-grid" id="relatedProducts">
+        <div class="loading-spinner">جاري التحميل...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer injected by JS -->
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/product.js"></script>
+</body>
+</html>

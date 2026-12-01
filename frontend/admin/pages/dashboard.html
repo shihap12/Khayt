@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | لوحة التحكم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/dashboard.css" />
+</head>
+<body>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="admin-layout">
+
+    <!-- الشريط الجانبي -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">خيط</div>
+      <div class="sidebar-label">لوحة التحكم</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active">📊 الرئيسية</a>
+        <a href="products.html" class="sidebar-link">📦 المنتجات</a>
+        <a href="orders.html" class="sidebar-link">🛍 الطلبات</a>
+        <a href="../../pages/store.html" class="sidebar-link" target="_blank">🌐 الموقع</a>
+      </nav>
+      <button class="btn-logout" id="logoutBtn" onclick="logout()">🚪 تسجيل الخروج</button>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="admin-main">
+
+      <!-- الشريط العلوي -->
+      <div class="admin-topbar">
+        <h1 class="topbar-title">لوحة التحكم</h1>
+        <div class="topbar-admin">
+          <div class="admin-avatar">👤</div>
+          <span class="admin-name">مرحبًا، Admin</span>
+        </div>
+      </div>
+
+      <!-- بطاقات الإحصاء -->
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <div class="stat-icon">📦</div>
+          <div class="stat-body">
+            <div class="stat-value" id="totalProducts">—</div>
+            <div class="stat-label">إجمالي المنتجات</div>
+          </div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">🛍</div>
+          <div class="stat-body">
+            <div class="stat-value" id="totalOrders">—</div>
+            <div class="stat-label">إجمالي الطلبات</div>
+          </div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-body">
+            <div class="stat-value" id="pendingOrders">—</div>
+            <div class="stat-label">طلبات معلّقة</div>
+          </div>
+        </div>
+        <div class="stat-card peach">
+          <div class="stat-icon">💰</div>
+          <div class="stat-body">
+            <div class="stat-value" id="totalRevenue">—</div>
+            <div class="stat-label">الإيرادات (₪)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول آخر الطلبات -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h2 class="card-title">آخر الطلبات</h2>
+          <a href="orders.html" class="card-action">عرض الكل</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="admin-table" id="recentOrdersTable">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>الزبون</th>
+                <th>التاريخ</th>
+                <th>المبلغ</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <tr><td colspan="6" class="table-loading">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- المنتجات الأكثر مبيعًا -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h2 class="card-title">أفضل المنتجات</h2>
+          <a href="products.html" class="card-action">عرض الكل</a>
+        </div>
+        <div class="top-products-list" id="topProductsList">
+          <div class="table-loading">جاري التحميل...</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

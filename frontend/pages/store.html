@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المتجر — خيط | KHAYT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/store.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-banner">
+    <div class="banner-inner">
+      <div class="breadcrumb"><a href="../index.html">الرئيسية</a><span>›</span><span>المتجر</span></div>
+      <h1>قطع خيط</h1>
+      <p>اكتشف مجموعتنا الكاملة من الأزياء الفلسطينية المطرزة</p>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="filter-group">
+        <h4>بحث</h4>
+        <input type="text" id="searchInput2" class="filter-input" placeholder="ابحث هنا...">
+      </div>
+      <div class="filter-group">
+        <h4>التصنيف</h4>
+        <div class="filter-tags" id="categoryFilters">
+          <button class="filter-tag active" data-cat="">الكل</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>الحالة</h4>
+        <div class="filter-tags">
+          <button class="filter-tag" data-status="new">جديد</button>
+          <button class="filter-tag" data-status="sale">تخفيض</button>
+          <button class="filter-tag" data-status="best">الأكثر مبيعاً</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>السعر</h4>
+        <div class="price-range">
+          <div class="price-inputs">
+            <input type="number" id="minPrice" class="price-input" placeholder="من">
+            <span>—</span>
+            <input type="number" id="maxPrice" class="price-input" placeholder="إلى">
+          </div>
+          <button class="btn-outline-sm" id="applyPrice">تطبيق</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products Area -->
+    <div class="products-area">
+      <div class="shop-toolbar">
+        <span class="results-count" id="resultsCount">...</span>
+        <div class="toolbar-right">
+          <button class="filter-toggle-btn" id="filterToggle">🔽 الفلاتر</button>
+          <select id="sortSelect" class="sort-select">
+            <option value="">الترتيب الافتراضي</option>
+            <option value="price-asc">السعر: الأقل أولاً</option>
+            <option value="price-desc">السعر: الأعلى أولاً</option>
+          </select>
+        </div>
+      </div>
+      <div id="productsContainer"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/store.js"></script>
+</body>
+</html>

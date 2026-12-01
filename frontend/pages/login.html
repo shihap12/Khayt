@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/login.css" />
+</head>
+<body>
+
+  <div id="navbar"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <section class="auth-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">خيط</div>
+        <p class="auth-sub">أهلاً بك في متجر الأزياء التراثية الفلسطينية</p>
+      </div>
+
+      <!-- تبويبات: تسجيل الدخول / إنشاء حساب -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" id="tabRegister" onclick="switchTab('register')">حساب جديد</button>
+      </div>
+
+      <!-- نموذج تسجيل الدخول -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">البريد الإلكتروني</label>
+          <input class="form-input" type="email" id="loginEmail" placeholder="example@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">كلمة المرور</label>
+          <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <div id="loginError" class="form-error" style="display:none;"></div>
+        <button type="submit" class="btn-submit" id="loginBtn">تسجيل الدخول</button>
+      </form>
+
+      <!-- نموذج إنشاء حساب جديد -->
+      <form id="registerForm" class="auth-form" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regFname">الاسم الأول</label>
+            <input class="form-input" type="text" id="regFname" placeholder="سارة" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regLname">الاسم الأخير</label>
+            <input class="form-input" type="text" id="regLname" placeholder="أبو حمد" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">البريد الإلكتروني</label>
+          <input class="form-input" type="email" id="regEmail" placeholder="example@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">كلمة المرور (6 أحرف على الأقل)</label>
+          <input class="form-input" type="password" id="regPassword" placeholder="••••••••" minlength="6" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regCity">المدينة (اختياري)</label>
+            <input class="form-input" type="text" id="regCity" placeholder="رام الله" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regStreet">الشارع (اختياري)</label>
+            <input class="form-input" type="text" id="regStreet" placeholder="شارع الإرسال" />
+          </div>
+        </div>
+        <div id="registerError" class="form-error" style="display:none;"></div>
+        <button type="submit" class="btn-submit" id="registerBtn">إنشاء الحساب</button>
+      </form>
+
+      <div class="auth-footer-link">
+        <a href="../index.html">← العودة إلى الرئيسية</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

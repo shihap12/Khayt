@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | إدارة الطلبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/orders.css" />
+</head>
+<body>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">خيط</div>
+      <div class="sidebar-label">لوحة التحكم</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 الرئيسية</a>
+        <a href="products.html" class="sidebar-link">📦 المنتجات</a>
+        <a href="orders.html" class="sidebar-link active">🛍 الطلبات</a>
+        <a href="../../pages/store.html" class="sidebar-link" target="_blank">🌐 الموقع</a>
+      </nav>
+      <button class="btn-logout" onclick="logout()">🚪 تسجيل الخروج</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="topbar-title">إدارة الطلبات</h1>
+        <div class="topbar-count" id="ordersCount">— طلب</div>
+      </div>
+
+      <!-- تبويبات الحالة -->
+      <div class="status-tabs-bar">
+        <div class="status-tabs">
+          <button class="status-tab active" data-status="" onclick="filterByStatus(this, '')">الكل</button>
+          <button class="status-tab" data-status="pending" onclick="filterByStatus(this, 'pending')">قيد الانتظار</button>
+          <button class="status-tab" data-status="processing" onclick="filterByStatus(this, 'processing')">قيد التجهيز</button>
+          <button class="status-tab" data-status="shipped" onclick="filterByStatus(this, 'shipped')">تم الشحن</button>
+          <button class="status-tab" data-status="delivered" onclick="filterByStatus(this, 'delivered')">تم التسليم</button>
+          <button class="status-tab" data-status="cancelled" onclick="filterByStatus(this, 'cancelled')">ملغى</button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+        <div class="admin-card">
+          <div class="table-wrapper">
+            <table class="admin-table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>الزبون</th>
+                  <th>التاريخ</th>
+                  <th>المنتجات</th>
+                  <th>المبلغ</th>
+                  <th>طريقة الدفع</th>
+                  <th>الحالة</th>
+                  <th>تحديث</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="8" class="table-loading">جاري التحميل...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/orders.js"></script>
+</body>
+</html>

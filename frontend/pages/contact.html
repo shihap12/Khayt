@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | تواصل معنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/contact.css" />
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="page-banner">
+    <div class="container">
+      <h1 class="page-banner-title">تواصل معنا</h1>
+      <nav class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span>›</span>
+        <span>تواصل معنا</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- قسم التواصل الرئيسي -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- معلومات التواصل -->
+        <div class="contact-info-col">
+          <h2 class="contact-info-title">نحب أن نسمع منك</h2>
+          <p class="contact-info-desc">
+            هل لديك استفسار عن منتج؟ هل أنت حرفية وتريدين الانضمام إلى خيط؟ أو أي سؤال آخر؟ نحن هنا لمساعدتك.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">العنوان</div>
+                <div class="contact-item-value">رام الله، فلسطين</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">البريد الإلكتروني</div>
+                <div class="contact-item-value">hello@khayt.ps</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">الهاتف</div>
+                <div class="contact-item-value">+970 59 000 0000</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">ساعات العمل</div>
+                <div class="contact-item-value">الأحد – الخميس: 9ص – 6م</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <span class="social-title">تابعونا</span>
+            <div class="social-row">
+              <a href="#" class="social-btn">📘</a>
+              <a href="#" class="social-btn">📸</a>
+              <a href="#" class="social-btn">🐦</a>
+              <a href="#" class="social-btn">💼</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- نموذج التواصل -->
+        <div class="contact-form-col">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">الاسم <span class="required">*</span></label>
+                <input class="form-input" type="text" name="name" placeholder="اسمك الكامل" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني <span class="required">*</span></label>
+                <input class="form-input" type="email" name="email" placeholder="بريدك الإلكتروني" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">الموضوع</label>
+              <select class="form-select" name="subject">
+                <option value="general">استفسار عام</option>
+                <option value="order">سؤال عن طلب</option>
+                <option value="product">سؤال عن منتج</option>
+                <option value="artisan">الانضمام كحرفية</option>
+                <option value="partnership">شراكة تجارية</option>
+                <option value="other">أخرى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">الرسالة <span class="required">*</span></label>
+              <textarea class="form-textarea" name="message" rows="5" placeholder="اكتبي رسالتك هنا..." required></textarea>
+            </div>
+            <button type="submit" class="btn-send" id="sendBtn">
+              إرسال الرسالة ✉
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- الأسئلة الشائعة -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="title-ornament">❖</div>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>ما هي مدة توصيل الطلبات داخل فلسطين؟</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            يتم توصيل الطلبات داخل فلسطين خلال 2-4 أيام عمل من تاريخ تأكيد الطلب.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>هل يمكنني إرجاع منتج لا يناسبني؟</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            نعم، نقبل الإرجاع خلال 14 يومًا من استلام الطلب، شرط أن يكون المنتج بحالته الأصلية وغير مستخدم.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>كيف أعرف أن المنتج أصيل ومصنوع يدويًا؟</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            جميع منتجاتنا تأتي مع شهادة أصالة توضح اسم الحرفية وموقعها ووصف للتطريز المستخدم.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>هل تشحنون خارج فلسطين؟</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            نعم، نشحن إلى معظم دول العالم العربي وأوروبا وأمريكا. تختلف مدد الشحن حسب الوجهة.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>كيف أنضم كحرفية إلى خيط؟</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            يسعدنا انضمامك! تواصلي معنا عبر نموذج التواصل أعلاه أو عبر البريد الإلكتروني hello@khayt.ps وسيتواصل معك فريقنا.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>

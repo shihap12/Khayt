@@ -1,0 +1,198 @@
+/* orders.css — إدارة الطلبات */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  direction: rtl;
+  background-color: #F7F3EC;
+  color: #1C1F1C;
+}
+
+.admin-layout { display: flex; min-height: 100vh; }
+
+.admin-sidebar {
+  width: 260px; min-width: 260px;
+  background-color: #1F2F21;
+  display: flex; flex-direction: column;
+  padding: 32px 0;
+  position: fixed; top: 0; right: 0;
+  height: 100vh; overflow-y: auto;
+}
+.sidebar-logo { font-size: 32px; font-weight: 700; color: #FDF9F2; text-align: center; letter-spacing: 2px; margin-bottom: 4px; }
+.sidebar-label { text-align: center; font-size: 12px; color: rgba(253,249,242,0.5); margin-bottom: 36px; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; padding: 0 12px; flex: 1; }
+.sidebar-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; font-size: 14px; font-weight: 500;
+  color: rgba(253,249,242,0.7); text-decoration: none;
+  border-radius: 10px; transition: all 0.2s;
+}
+.sidebar-link:hover { background-color: rgba(255,255,255,0.1); color: #FDF9F2; }
+.sidebar-link.active { background-color: rgba(255,255,255,0.15); color: #FDF9F2; font-weight: 600; }
+.btn-logout {
+  margin: 12px 12px 0;
+  padding: 12px 16px;
+  background-color: rgba(220,38,38,0.15);
+  color: #FCA5A5;
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  border: 1px solid rgba(220,38,38,0.3);
+  border-radius: 10px; cursor: pointer; transition: all 0.2s;
+  text-align: right;
+}
+.btn-logout:hover { background-color: rgba(220,38,38,0.25); color: #FEE2E2; }
+
+.admin-main { flex: 1; margin-right: 260px; }
+
+.admin-topbar {
+  background-color: #FDF9F2;
+  border-bottom: 1px solid #E6E2DC;
+  padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar-title { font-size: 22px; font-weight: 700; color: #1C1F1C; }
+.topbar-count { font-size: 14px; color: #9CA39A; }
+
+/* ===== تبويبات الحالة ===== */
+.status-tabs-bar {
+  background-color: #FDF9F2;
+  border-bottom: 1px solid #E6E2DC;
+  padding: 0 32px;
+  position: sticky; top: 65px; z-index: 9;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.status-tab {
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7068;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.status-tab:hover { color: #354536; }
+.status-tab.active { color: #354536; border-bottom-color: #354536; font-weight: 600; }
+
+.admin-content { padding: 24px 32px 32px; }
+
+.admin-card {
+  background-color: #fff;
+  border-radius: 16px;
+  border: 1px solid #E6E2DC;
+  overflow: hidden;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th {
+  padding: 12px 16px; text-align: right;
+  font-size: 12px; font-weight: 600; color: #9CA39A;
+  background-color: #F7F3EC;
+  border-bottom: 1px solid #E6E2DC;
+}
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #F2EDE7;
+  color: #434842; vertical-align: middle;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background-color: #FDFBF8; }
+
+.table-loading { text-align: center; padding: 48px; color: #9CA39A; font-size: 14px; }
+
+.order-id-cell { font-weight: 700; color: #354536; font-size: 15px; }
+
+.customer-cell { }
+.customer-name { font-weight: 600; color: #1C1F1C; }
+.customer-contact { font-size: 12px; color: #9CA39A; margin-top: 2px; }
+
+/* شارات الحالة */
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-pending    { background-color: #FFF9ED; color: #D97706; }
+.status-processing { background-color: #EFF6FF; color: #2563EB; }
+.status-shipped    { background-color: #F0FDF4; color: #16A34A; }
+.status-delivered  { background-color: #F0FDF4; color: #15803D; }
+.status-cancelled  { background-color: #FFF1F1; color: #DC2626; }
+
+/* قائمة تحديث الحالة */
+.status-select {
+  padding: 8px 12px;
+  border: 1.5px solid #E6E2DC;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #1C1F1C;
+  background: #F7F3EC;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+.status-select:focus { border-color: #354536; }
+
+.btn-update-status {
+  margin-top: 6px;
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  background-color: #354536;
+  color: #FDF9F2;
+  font-family: inherit;
+  font-size: 12px; font-weight: 600;
+  border: none; border-radius: 8px;
+  cursor: pointer; transition: background 0.2s;
+}
+.btn-update-status:hover { background-color: #4A5F4B; }
+
+.items-cell {
+  font-size: 13px;
+  color: #6B7068;
+}
+
+.total-cell {
+  font-size: 16px;
+  font-weight: 700;
+  color: #354536;
+}
+
+/* ===== TOAST ===== */
+.toast-container { position: fixed; bottom: 24px; left: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  background-color: #354536; color: #FDF9F2;
+  padding: 14px 20px; border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  animation: slideIn 0.3s ease;
+}
+.toast.error { background-color: #DC2626; }
+.toast.info { background-color: #434842; }
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar { display: none; }
+  .admin-main { margin-right: 0; }
+  .admin-content { padding: 16px; }
+  .status-tabs-bar { padding: 0 16px; top: 60px; }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | لوحة التحكم — تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/login.css" />
+</head>
+<body>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="login-page">
+    <div class="login-box">
+      <div class="login-logo">خيط</div>
+      <div class="login-brand-sub">لوحة التحكم</div>
+
+      <form class="login-form" id="loginForm">
+        <div class="form-group">
+          <label class="form-label">اسم المستخدم</label>
+          <input class="form-input" type="text" id="username" name="username" placeholder="admin" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <div class="password-wrapper">
+            <input class="form-input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword()">👁</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error" style="display:none;"></div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          تسجيل الدخول
+        </button>
+      </form>
+
+      <div class="login-hint">
+        <div class="hint-title">بيانات الدخول التجريبية</div>
+        <div class="hint-row"><span>المستخدم:</span> <code>admin</code></div>
+        <div class="hint-row"><span>كلمة المرور:</span> <code>khayt2025</code></div>
+      </div>
+
+      <a href="../../index.html" class="back-to-site">← العودة للموقع</a>
+    </div>
+  </div>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

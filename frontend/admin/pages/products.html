@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيط | إدارة المنتجات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/products.css" />
+</head>
+<body>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">خيط</div>
+      <div class="sidebar-label">لوحة التحكم</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 الرئيسية</a>
+        <a href="products.html" class="sidebar-link active">📦 المنتجات</a>
+        <a href="orders.html" class="sidebar-link">🛍 الطلبات</a>
+        <a href="../../pages/store.html" class="sidebar-link" target="_blank">🌐 الموقع</a>
+      </nav>
+      <button class="btn-logout" onclick="logout()">🚪 تسجيل الخروج</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="topbar-title">إدارة المنتجات</h1>
+        <div class="topbar-actions">
+          <input class="search-input" type="text" id="searchProducts" placeholder="🔍 بحث في المنتجات..." oninput="filterTable()" />
+          <button class="btn-add" onclick="openModal()">+ إضافة منتج</button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+        <div class="admin-card">
+          <div class="table-wrapper">
+            <table class="admin-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>التصنيف</th>
+                  <th>السعر</th>
+                  <th>التقييم</th>
+                  <th>الشارات</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr><td colspan="6" class="table-loading">جاري التحميل...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- المودال -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">إضافة منتج جديد</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">اسم المنتج <span class="required">*</span></label>
+            <input class="form-input" type="text" id="pName" placeholder="اسم المنتج" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">التصنيف</label>
+            <select class="form-select" id="pCategory">
+              <option value="ثوب">الأثواب</option>
+              <option value="تطريز">تطريز يدوي</option>
+              <option value="عباية">العبايات</option>
+              <option value="وشاح">الأوشحة</option>
+              <option value="حقيبة">الحقائب</option>
+              <option value="مجوهرات">مجوهرات</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">السعر (₪) <span class="required">*</span></label>
+            <input class="form-input" type="number" id="pPrice" placeholder="0" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">السعر القديم (₪)</label>
+            <input class="form-input" type="number" id="pOldPrice" placeholder="0" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الوصف</label>
+          <textarea class="form-textarea" id="pDescription" rows="3" placeholder="وصف المنتج..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">إيموجي المنتج</label>
+            <input class="form-input" type="text" id="pEmoji" placeholder="👗" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">التقييم</label>
+            <input class="form-input" type="number" id="pRating" placeholder="4.5" min="0" max="5" step="0.1" />
+          </div>
+        </div>
+        <div class="form-row" style="align-items:center;">
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pIsNew" />
+              <span>منتج جديد</span>
+            </label>
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pIsSale" />
+              <span>عليه تخفيض</span>
+            </label>
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pIsBest" />
+              <span>الأكثر مبيعًا</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeModal()">إلغاء</button>
+          <button type="submit" class="btn-save" id="saveBtn">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/products.js"></script>
+</body>
+</html>
