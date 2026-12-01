@@ -54,6 +54,9 @@ function buildNavbar(activePage) {
             <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
             <span class="badge" id="cartCount" style="display:none">0</span>
           </a>
+          <a href="${_pagePath('login')}" class="icon-btn" id="loginNavBtn" title="تسجيل الدخول">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+          </a>
           <button class="burger-btn" id="burgerBtn">
             <span></span><span></span><span></span>
           </button>
@@ -64,6 +67,7 @@ function buildNavbar(activePage) {
     <div class="mobile-menu" id="mobileMenu">
       <button class="mobile-close" id="mobileClose">✕</button>
       ${links.map(l=>`<a href="${l.href}">${l.label}</a>`).join('')}
+      <a href="${_pagePath('login')}">👤 تسجيل الدخول</a>
       <a href="${_pagePath('store')}" style="color:#354536;font-weight:700;">🛍️ تسوّق الآن</a>
     </div>
     <!-- Search overlay -->
